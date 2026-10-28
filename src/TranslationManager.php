@@ -16,8 +16,9 @@ class TranslationManager extends Manager implements Factory
     public function createGoogleCloudTranslateDriver(): GoogleCloudTranslateDriver
     {
         return new GoogleCloudTranslateDriver(
-            $this->config->get('translator.google_cloud_translate.project_id'),
-            $this->config->get('translator.google_cloud_translate.key')
+            $this->nullableString('translator.google_cloud_translate.project_id'),
+            $this->nullableString('translator.google_cloud_translate.key'),
+            $this->nullableString('translator.google_cloud_translate.credentials')
         );
     }
 
@@ -26,12 +27,15 @@ class TranslationManager extends Manager implements Factory
         return new NullDriver();
     }
 
-    public function getDefaultDriver()
+    public function getDefaultDriver(): string
     {
-        if (is_null($driver = config('translator.driver'))) {
-            return 'null';
-        }
+        return $this->nullableString('translator.driver') ?? 'null';
+    }
 
-        return $driver;
+    private function nullableString(string $key): string|null
+    {
+        $value = $this->config->get($key);
+
+        return is_string($value) ? $value : null;
     }
 }
