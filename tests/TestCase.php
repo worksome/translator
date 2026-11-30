@@ -23,7 +23,7 @@ class TestCase extends Orchestra
 
         config()->set('translator.google_cloud_translate', [
             'project_id' => 'abcdefg',
-            'key' => 'abcdefg',
+            'credentials' => __DIR__ . '/Fixtures/service-account.json',
         ]);
     }
 }
